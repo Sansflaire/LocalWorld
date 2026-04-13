@@ -1,0 +1,18 @@
+CLAUDE.md
+src/bin/
+src/obj/
+LocalWorld.dll
+*.pdb
+*.deps.json
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+refs/
+
+# Loose dependency DLLs in project root (referenced via absolute HintPaths in csproj)
+*.dll
+*.so
+libSkiaSharp.dll

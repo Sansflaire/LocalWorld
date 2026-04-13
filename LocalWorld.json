@@ -1,0 +1,11 @@
+{
+    "Author": "Sansflaire",
+    "Name": "Local World",
+    "InternalName": "LocalWorld",
+    "Punchline": "Spawn locally-visible props and environmental objects into the game world.",
+    "Description": "Spawns static game models (rocks, trees, furniture, environmental props) into the game world that only the local player can see. Uses direct actor spawn functions from FFXIVClientStructs. All spawned actors are tracked and cleaned up on zone change, logout, and plugin unload. Supports optional host/client sync so other players running LocalWorld can see the same props.",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 14,
+    "Tags": ["utility", "world", "props", "actors", "spawning"],
+    "CategoryTags": ["Utility"]
+}
