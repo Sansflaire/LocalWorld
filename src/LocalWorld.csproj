@@ -12,7 +12,7 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AssemblyName>LocalWorld</AssemblyName>
     <RootNamespace>LocalWorld</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -34,8 +34,6 @@
     <Reference Include="Lumina.Excel" HintPath="$(DalamudLibPath)Lumina.Excel.dll" Private="false" />
     <Reference Include="Newtonsoft.Json" HintPath="$(DalamudLibPath)Newtonsoft.Json.dll" Private="false" />
     <Reference Include="Serilog" HintPath="$(DalamudLibPath)Serilog.dll" Private="false" />
-    <Reference Include="PanacheUI" HintPath="$(APPDATA)\XIVLauncher\devPlugins\PanacheUI\PanacheUI.dll" Private="false" />
-    <Reference Include="SkiaSharp" HintPath="$(APPDATA)\XIVLauncher\devPlugins\PanacheUI\SkiaSharp.dll" Private="false" />
   </ItemGroup>
 
   <Target Name="CopyToDevPlugins" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
@@ -63,4 +61,18 @@
       OverwriteReadOnlyFiles="true"
     />
   </Target>
+  <PropertyGroup>
+    <!-- No PUI.Icon and no PUI.CloseButton in this plugin, so the 4.3 MB icon payload is
+         skipped. Flip this to true (or delete it) the moment either one appears. -->
+    <PanacheIncludeIcons>false</PanacheIncludeIcons>
+  </PropertyGroup>
+
+  <!-- PanacheUI is VENDORED, not shared: Dalamud's per-plugin ALC resolves managed
+       assemblies only from this plugin's own folder, so the release zip must carry its own
+       PanacheUI.dll / SkiaSharp.dll / libSkiaSharp.dll. This import adds the
+       references and does the copies, failing the build if any piece is missing. It replaces
+       hand-rolled Reference + Copy blocks that each had to be kept correct independently.
+       Contract: devPlugins/PanacheUI/CONSUMERS.md -->
+  <Import Project="$(APPDATA)\XIVLauncher\devPlugins\PanacheUI\PanacheUI.Consumer.props" />
+
 </Project>
